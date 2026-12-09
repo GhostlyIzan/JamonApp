@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JamonApp.Views.ResumenPage"
+             Title="Resumen">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="12">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+            <Button Text="◀" Command="{Binding AnioAnteriorCommand}" WidthRequest="64" />
+            <Label Grid.Column="1" Text="{Binding Anio}" FontSize="28" FontAttributes="Bold"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="▶" Command="{Binding AnioSiguienteCommand}" WidthRequest="64" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+            <Border Padding="12" StrokeShape="RoundRectangle 12" Stroke="#DDDDDD" BackgroundColor="White">
+                <VerticalStackLayout>
+                    <Label Text="Eventos" FontSize="15" TextColor="#666666" />
+                    <Label Text="{Binding TotalEventos}" FontSize="28" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="1" Padding="12" StrokeShape="RoundRectangle 12" Stroke="#DDDDDD" BackgroundColor="White">
+                <VerticalStackLayout>
+                    <Label Text="Jamones" FontSize="15" TextColor="#666666" />
+                    <Label Text="{Binding TotalJamones}" FontSize="28" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="1" Padding="12" StrokeShape="RoundRectangle 12" Stroke="#DDDDDD" BackgroundColor="White">
+                <VerticalStackLayout>
+                    <Label Text="Cobrado" FontSize="15" TextColor="#666666" />
+                    <Label Text="{Binding Cobrado}" FontSize="22" FontAttributes="Bold" TextColor="#2E7D32" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="1" Padding="12" StrokeShape="RoundRectangle 12" Stroke="#DDDDDD" BackgroundColor="White">
+                <VerticalStackLayout>
+                    <Label Text="Por cobrar" FontSize="15" TextColor="#666666" />
+                    <Label Text="{Binding PorCobrar}" FontSize="22" FontAttributes="Bold" TextColor="#C62828" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Meses}" EmptyView="Sin eventos este año.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="4,10" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Mes}" FontAttributes="Bold" />
+                            <Label Text="{Binding Detalle}" FontSize="15" TextColor="#666666" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding Ingresos}" FontAttributes="Bold" VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

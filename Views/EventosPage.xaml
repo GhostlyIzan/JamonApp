@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JamonApp.ViewModels"
+             x:Class="JamonApp.Views.EventosPage"
+             Title="Próximos eventos">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="12" RowSpacing="8">
+        <HorizontalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Ver eventos pasados" VerticalOptions="Center" />
+            <Switch IsToggled="{Binding VerPasados}" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Eventos}" EmptyView="No hay eventos. Pulsa «Nuevo evento».">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,6" Padding="14" StrokeShape="RoundRectangle 14" Stroke="#DDDDDD" BackgroundColor="White">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:EventosViewModel}}, Path=AbrirCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding FechaTexto}" FontAttributes="Bold" FontSize="20" />
+                                <Border Grid.Column="1" BackgroundColor="{Binding ColorEtiqueta}" Padding="10,4"
+                                        StrokeShape="RoundRectangle 10" StrokeThickness="0">
+                                    <Label Text="{Binding Etiqueta}" TextColor="White" FontAttributes="Bold" FontSize="14" />
+                                </Border>
+                            </Grid>
+                            <Label Text="{Binding Titulo}" FontSize="18" />
+                            <Label Text="{Binding Horas}" />
+                            <Label Text="{Binding JamonesTexto}" TextColor="{StaticResource Primary}" FontAttributes="Bold" />
+                            <Label Text="{Binding CobroTexto}" FontSize="15" TextColor="#666666" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="＋ Nuevo evento" Command="{Binding NuevoCommand}" />
+    </Grid>
+</ContentPage>

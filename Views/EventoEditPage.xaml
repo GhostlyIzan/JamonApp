@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JamonApp.Views.EventoEditPage"
+             Title="{Binding Titulo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <!-- IA -->
+            <Border Padding="12" StrokeShape="RoundRectangle 14" Stroke="#E0C9B8" BackgroundColor="#FFF1E3">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="✨ Pegar mensaje del cliente" FontAttributes="Bold" />
+                    <Editor Text="{Binding TextoIa}" HeightRequest="110" AutoSize="Disabled"
+                            Placeholder="Pega aquí el WhatsApp o correo y la IA rellena el evento" />
+                    <Button Text="Rellenar con IA" Command="{Binding RellenarConIaCommand}" />
+                    <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="{StaticResource Primary}" />
+                    <Label Text="{Binding AvisoIa}" FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Cliente" FontAttributes="Bold" />
+            <Entry Text="{Binding Cliente}" Placeholder="Nombre del cliente" />
+
+            <Label Text="Tipo de evento" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding Tipos}" SelectedItem="{Binding Tipo}" />
+
+            <Label Text="Fecha del evento" FontAttributes="Bold" />
+            <DatePicker Date="{Binding FechaEvento}" Format="D" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Empieza a las" FontAttributes="Bold" />
+                    <TimePicker Time="{Binding HoraEvento}" Format="HH:mm" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Tengo que estar a las" FontAttributes="Bold" />
+                    <TimePicker Time="{Binding HoraLlegada}" Format="HH:mm" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Lugar" FontAttributes="Bold" />
+            <Entry Text="{Binding Lugar}" Placeholder="Dirección o nombre del sitio" />
+
+            <Label Text="Número de jamones" FontAttributes="Bold" />
+            <Entry Text="{Binding JamonesTxt}" Keyboard="Numeric" />
+
+            <Label Text="Teléfono" FontAttributes="Bold" />
+            <Entry Text="{Binding Telefono}" Keyboard="Telephone" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Precio (€)" FontAttributes="Bold" />
+                    <Entry Text="{Binding PrecioTxt}" Keyboard="Numeric" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Señal / adelanto (€)" FontAttributes="Bold" />
+                    <Entry Text="{Binding AdelantoTxt}" Keyboard="Numeric" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <HorizontalStackLayout Spacing="10">
+                <Switch IsToggled="{Binding Cobrado}" />
+                <Label Text="Ya está cobrado" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="10">
+                <Switch IsToggled="{Binding TieneFechaCobro}" />
+                <Label Text="Fecha prevista de cobro" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <DatePicker Date="{Binding FechaCobro}" Format="D" IsVisible="{Binding TieneFechaCobro}" />
+
+            <Label Text="Me avisaron el día" FontAttributes="Bold" />
+            <DatePicker Date="{Binding FechaAviso}" Format="D" />
+
+            <Label Text="Notas" FontAttributes="Bold" />
+            <Editor Text="{Binding Notas}" HeightRequest="100" AutoSize="Disabled"
+                    Placeholder="Acceso, qué tengo que llevar, soporte, cuchillos..." />
+
+            <Button Text="💾 Guardar" Command="{Binding GuardarCommand}" Margin="0,10,0,0" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="📞 Llamar" Command="{Binding LlamarCommand}" BackgroundColor="#2E7D32" />
+                <Button Grid.Column="1" Text="🧭 Cómo llegar" Command="{Binding NavegarCommand}" BackgroundColor="#1565C0" />
+            </Grid>
+            <Button Text="📤 Compartir por WhatsApp" Command="{Binding CompartirCommand}" BackgroundColor="#25D366" />
+            <Button Text="🗑️ Eliminar" Command="{Binding EliminarCommand}" BackgroundColor="#9E9E9E"
+                    IsVisible="{Binding EsExistente}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

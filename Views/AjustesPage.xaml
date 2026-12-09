@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JamonApp.Views.AjustesPage"
+             Title="Ajustes">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="✨ Asistente de IA" FontSize="22" FontAttributes="Bold" />
+            <Label Text="Con una clave de la API de Anthropic, la app lee los mensajes de WhatsApp o correo de los clientes y rellena el evento sola. Es opcional: sin clave, todo lo demás funciona igual."
+                   FontSize="16" TextColor="#555555" />
+            <Entry Text="{Binding ClaveIa}" IsPassword="True" Placeholder="Clave de la API (sk-ant-...)" />
+            <Label Text="{Binding EstadoIa}" />
+            <Button Text="Guardar clave" Command="{Binding GuardarClaveCommand}" />
+
+            <BoxView HeightRequest="1" Color="#DDDDDD" Margin="0,10" />
+
+            <Label Text="💾 Copia de seguridad" FontSize="22" FontAttributes="Bold" />
+            <Label Text="Guarda una copia de tus eventos (por ejemplo, enviándola a tu WhatsApp o correo) por si cambias de móvil."
+                   FontSize="16" TextColor="#555555" />
+            <Button Text="Exportar copia" Command="{Binding ExportarCommand}" />
+            <Button Text="Restaurar copia" Command="{Binding ImportarCommand}" BackgroundColor="#6D4C41" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
